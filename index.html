@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bach · A Wayland compositor for Linux</title>
+  <meta name="description" content="Bach is a Wayland compositor with tiling, display settings and screen locking built in.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080b11">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <div class="page">
+    <header>
+      <a href="#top"><img src="img/bach.svg" alt="Bach" width="116"></a>
+      <nav>
+        <a href="#tiling">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#install">Install</a>
+        <a class="box" href="https://github.com/bachwm/bach">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <h1>Linux, <em>in harmony.</em></h1>
+        <p>Bach is a Wayland compositor with tiling, display settings and screen locking built in. Start working without spending the weekend on dotfiles.</p>
+        <div class="buttons"><a class="main" href="#install">Install Bach</a><a class="box" href="https://github.com/bachwm/bach">View on GitHub ↗</a></div>
+        <p class="note">Free software. A beta, for Arch, Ubuntu, Debian and Fedora.</p>
+      </div>
+      <div id="tour">
+        <video src="films/tiling.mp4" poster="films/tiling.jpg" aria-label="Windows arrange themselves in three layouts" muted playsinline preload="auto"></video>
+        <div class="tabs">
+          <button type="button" data-film="tiling" data-label="Windows arrange themselves in three layouts" aria-pressed="true">Tiling</button>
+          <button type="button" data-film="reliable" data-label="A monitor is unplugged and its windows move to the laptop" aria-pressed="false">Monitors</button>
+          <button type="button" data-film="lock" data-label="The login screen and the lock screen" aria-pressed="false">Lock</button>
+          <button type="button" data-film="themes" data-label="One click changes the colours of the whole desktop" aria-pressed="false">Themes</button>
+          <button type="button" data-film="overview" data-label="All workspaces with live windows" aria-pressed="false">Overview</button>
+          <button type="button" data-film="doctor" data-label="The doctor finds a fault and names the repair" aria-pressed="false">Doctor</button>
+          <button type="button" class="pause">Pause</button>
+        </div>
+      </div>
+      <section id="tiling" class="feature">
+        <h2>Tiling you already know. <em>Now it flows.</em></h2>
+        <p class="lead">The keys of i3 and sway, and three layouts to switch between: dwindle, master and scrolling.</p>
+        <p class="keys"><span><kbd>Super</kbd> <kbd>E</kbd> Dwindle</span> <span><kbd>Super</kbd> <kbd>S</kbd> Master</span> <span><kbd>Super</kbd> <kbd>W</kbd> Scrolling</span></p>
+        <video class="film" src="films/tiling.mp4" poster="films/tiling.jpg" aria-label="Windows open and arrange themselves, then change from dwindle to master to scrolling" muted loop playsinline preload="none"></video>
+      </section>
+      <section id="reliable" class="feature">
+        <h2>Pull out the dock. <em>Nothing dies.</em></h2>
+        <p class="lead">Bach is built for reliability first. Unplug a monitor and its windows move to the laptop. Plug it back in and they go home.</p>
+        <video class="film wide" src="films/reliable.mp4" poster="films/reliable.jpg" aria-label="A monitor is unplugged, its windows appear on the laptop, and they return when it is plugged in" muted loop playsinline preload="none"></video>
+      </section>
+      <section id="lock" class="feature">
+        <h2>Locked means <em>locked.</em></h2>
+        <p class="lead">A lock screen and a login screen in one look. If the lock program crashes, the screen stays locked.</p>
+        <p><a class="more" href="https://github.com/bachwm/bach/blob/main/docs/rfc/0055-lock-screen-and-login-manager/rfc.md">Read the security design ↗</a></p>
+        <video class="film" src="films/lock.mp4" poster="films/lock.jpg" aria-label="The login screen, the desktop, and the lock screen opened with a password" muted loop playsinline preload="none"></video>
+      </section>
+      <section id="batteries" class="feature">
+        <h2>Batteries <em>included.</em></h2>
+        <p class="lead">The tools you would otherwise pick, install and theme one by one.</p>
+        <div class="pairs">
+          <figure>
+            <video class="film" src="films/settings.mp4" poster="films/settings.jpg" aria-label="A monitor is dragged below another in the settings window" muted loop playsinline preload="none"></video>
+            <figcaption><h3>Arrange your screens</h3><p>Drag them into place. If it goes wrong, it goes back by itself.</p></figcaption>
+          </figure>
+          <figure>
+            <video class="film" src="films/themes.mp4" poster="films/themes.jpg" aria-label="One click changes the colours of the whole desktop" muted loop playsinline preload="none"></video>
+            <figcaption><h3>Pick a theme</h3><p>Nine of them, dark and light. One click changes everything.</p></figcaption>
+          </figure>
+          <figure>
+            <video class="film" src="films/shoot.mp4" poster="films/shoot.jpg" aria-label="An area is captured and an arrow is drawn on it" muted loop playsinline preload="none"></video>
+            <figcaption><h3>Take a screenshot</h3><p>A window, an area or a screen. Then draw on it.</p></figcaption>
+          </figure>
+          <figure>
+            <video class="film" src="films/share.mp4" poster="films/share.jpg" aria-label="A window is picked with the mouse and appears in a video call" muted loop playsinline preload="none"></video>
+            <figcaption><h3>Share your screen</h3><p>Point at the window that you want to share.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="overview" class="feature">
+        <h2>Everything open, <em>in one view.</em></h2>
+        <p class="lead">Super and O shows all workspaces with live windows. Type to find one.</p>
+        <video class="film" src="films/overview.mp4" poster="films/overview.jpg" aria-label="The overview opens, a search finds a window, Enter goes there" muted loop playsinline preload="none"></video>
+      </section>
+      <section id="doctor" class="feature">
+        <h2>It tells you <em>what is wrong.</em></h2>
+        <p class="lead"><code>bachctl doctor</code> checks your whole setup and gives you the command that repairs it.</p>
+        <video class="film" src="films/doctor.mp4" poster="films/doctor.jpg" aria-label="The doctor finds a fault, the command it names is run, and the fault is gone" muted loop playsinline preload="none"></video>
+      </section>
+      <section id="roadmap">
+        <h2>What <em>comes next.</em></h2>
+        <div class="columns">
+          <div>
+            <h3>Now</h3>
+            <ul>
+              <li>More real computers<p>AMD graphics, other docks, other monitors.</p></li>
+              <li>A bug report in one file<p>One command collects what is needed to find a fault.</p></li>
+              <li>A guide<p>For installing Bach and your first day with it.</p></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Next</h3>
+            <ul>
+              <li>Bach’s own bar<p>Small, and ready without any setup.</p></li>
+              <li>Laptops with two graphics chips<p>So that monitors on either chip work.</p></li>
+              <li>NVIDIA</li>
+              <li>Night light<p>And monitor profiles in the settings window.</p></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Later</h3>
+            <ul>
+              <li>Virtual screens<p>Use your desktop from another device, for example with Sunshine.</p></li>
+              <li>Packages for Ubuntu and Fedora<p>And a USB stick to try Bach without installing it.</p></li>
+              <li>Touchscreens and pen tablets</li>
+              <li>HDR and variable refresh rate</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="news">
+        <div class="side"><h2>What <em>is new.</em></h2><a class="more" href="https://github.com/bachwm/bach/blob/main/CHANGELOG.md">All changes ↗</a></div>
+        <dl class="rows wide">
+          <div><dt>Nine themes</dt><dd>Each in dark and light, with its own wallpaper. Aurora is the one you start with.</dd></div>
+          <div><dt>Colours at one click</dt><dd>The settings window has a page for them, and the bar, the launcher and your apps follow.</dd></div>
+          <div><dt>One look for lock and login</dt><dd>Both screens wear the colours of your theme.</dd></div>
+        </dl>
+      </section>
+      <section id="install">
+        <h2>Try it <em>beside your desktop.</em></h2>
+        <div class="pairs">
+          <div class="stack">
+            <p class="lead">Bach is a beta, so keep the desktop you have. You choose between them at the login screen.</p>
+            <dl class="rows">
+              <div><dt>System</dt><dd>Arch Linux, Ubuntu 26.04, Debian 13 or Fedora 45</dd></div>
+              <div><dt>Intel</dt><dd>Used every day</dd></div>
+              <div><dt>AMD</dt><dd>Not tried on real screens yet</dd></div>
+              <div><dt>NVIDIA</dt><dd>Not supported yet</dd></div>
+              <div><dt>Two chips</dt><dd>Bach drives one graphics chip at a time. On a laptop with two, monitors on the other chip stay dark.</dd></div>
+            </dl>
+            <a class="card" href="https://github.com/bachwm/bach/blob/main/docs/install.md"><strong>Ubuntu, Debian or Fedora ↗</strong>One script builds and installs Bach. See how.</a>
+          </div>
+          <div class="stack">
+            <h3>Arch Linux</h3>
+            <ol>
+              <li>
+                <h4>Trust the key that signs Bach</h4>
+                <p>Compare the fingerprint with the one on the <a class="under" href="https://github.com/bachwm/bach/releases">release page</a>.</p>
+                <pre tabindex="0">curl -LO \
+  https://github.com/bachwm/bach/releases/latest/download/bach.asc
+gpg --show-keys --fingerprint bach.asc
+sudo pacman-key --add bach.asc
+sudo pacman-key --lsign-key FINGERPRINT</pre>
+              </li>
+              <li>
+                <h4>Add this to the end of /etc/pacman.conf</h4>
+                <pre tabindex="0">[bach]
+SigLevel = Required TrustedOnly
+Server = https://github.com/bachwm/bach/releases/latest/download</pre>
+              </li>
+              <li>
+                <h4>Install the whole desktop</h4>
+                <p>Log out and choose Bach. Super and F1 shows the keys.</p>
+                <pre tabindex="0">sudo pacman -Syu bach-desktop</pre>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section id="questions">
+        <h2>Before you ask</h2>
+        <div class="questions">
+          <details><summary>Is it a fork of Hyprland, sway or niri?</summary><p>No. Bach is written from scratch in Rust, on top of the library Smithay.</p></details>
+          <details><summary>Can I keep my own bar, launcher or lock screen?</summary><p>Yes. Every tool of Bach can be replaced by one of yours. Install <code>bach</code> without <code>bach-desktop</code> and bring your own.</p></details>
+          <details><summary>Will it touch the desktop I have?</summary><p>No. Bach is one more choice at your login screen, and one command removes it again.</p></details>
+          <details><summary>Can I help?</summary><p>Try it and report what broke. That helps most right now. Code from outside is not taken yet.</p></details>
+        </div>
+      </section>
+      <section id="part">
+        <h2>Take <em>part.</em></h2>
+        <div class="columns">
+          <a class="card" href="https://github.com/bachwm/bach/discussions"><strong>Ask or suggest ↗</strong>Say what you want next.</a>
+          <a class="card" href="https://github.com/bachwm/bach/issues"><strong>Report a fault ↗</strong>That helps most right now.</a>
+          <a class="card" href="https://github.com/bachwm/bach"><strong>Star it ↗</strong>So that others find it.</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <img src="img/bach.svg" alt="Bach" width="116">
+      <span>Free software under the GPL 3</span>
+      <nav>
+        <a href="https://github.com/bachwm/bach/blob/main/CHANGELOG.md">What is new</a>
+        <a href="https://github.com/bachwm/bach/issues">Report a fault</a>
+        <a href="https://github.com/bachwm/bach/blob/main/SECURITY.md">Security</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
