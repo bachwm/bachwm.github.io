@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bachwm.github.io/sitemap.xml

@@ -1,0 +1,25 @@
+name: Tell Bing and others
+
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HOST: bachwm.github.io
+      KEY: fb7a2a9b743930d95a32dde8aa1644cd
+    steps:
+      - run: |
+          curl --fail --silent --show-error "https://$HOST/sitemap.xml" |
+            grep -o '<loc>[^<]*' | cut -c 6- |
+            jq -Rn '{host: env.HOST, key: env.KEY, urlList: [inputs]}' |
+            curl --fail-with-body --silent --show-error --json @- https://api.indexnow.org/indexnow

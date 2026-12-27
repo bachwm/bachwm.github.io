@@ -43,6 +43,7 @@ nav { gap: 0 clamp(14px, 2.4vw, 28px); }
 nav a { padding: 12px 0; }
 .box { border: 1px solid var(--edge); border-radius: 10px; }
 nav .box { padding: 12px 17px; }
+footer nav { justify-content: flex-start; }
 footer { gap: 16px 32px; border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 14px; color: #c1cad7; }
 
 .hero { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; padding: clamp(40px, 5vw, 64px) 0 44px; }
@@ -64,6 +65,7 @@ section { display: flex; flex-direction: column; gap: 52px; padding: clamp(60px,
 .feature { gap: 16px; padding: clamp(56px, 7vw, 96px) 0; border: 0; }
 .lead { font-size: 18px; max-width: 820px; }
 .more { display: inline-block; padding: 8px 0; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .under { text-decoration: underline; }
 .film { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; background: #0b0f16; border: 1px solid #ffffff40; border-radius: clamp(10px, 1.3vw, 16px); }
 .film.wide { aspect-ratio: 2 / 1; }
@@ -97,5 +99,28 @@ figcaption h3 { font-size: 20px; font-weight: 400; }
 .questions details { border-top: 1px solid var(--line); }
 .questions summary { cursor: pointer; padding: 20px 0; font-size: 19px; line-height: 1.4; }
 .questions p { padding-bottom: 26px; max-width: 720px; }
+
+.read { padding: clamp(40px, 5vw, 64px) 0 clamp(60px, 8vw, 104px); }
+.read > * + * { margin-top: 24px; }
+.read h1 { font-size: clamp(38px, 5.4vw, 70px); max-width: 1000px; }
+.read h1 em { display: block; width: fit-content; }
+.read h2 { font-size: clamp(28px, 3vw, 40px); margin-top: clamp(52px, 6vw, 80px); }
+.read h3 { font-size: 20px; font-weight: 400; margin-bottom: 12px; }
+.read > p, .read li { font-size: 18px; }
+.read > p, .read > pre { max-width: 820px; }
+.read .note { font-size: 14px; }
+.read kbd { padding: 3px 7px; }
+.read .columns pre { font-size: 13px; padding: 18px 16px; }
+.read .buttons { justify-content: flex-start; margin-top: clamp(52px, 6vw, 80px); }
+.steps { list-style: decimal; padding-left: 24px; }
+.steps li + li { margin-top: 14px; }
+.rows dd { min-width: 0; }
+.rows dd > * + * { margin-top: 12px; }
+.rows pre { white-space: pre-wrap; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 20px 12px 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; white-space: nowrap; }
+thead th { border: 0; color: var(--soft); }
+tbody th { white-space: normal; min-width: 120px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

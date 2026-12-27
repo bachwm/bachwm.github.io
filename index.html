@@ -3,15 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bach · A Wayland compositor for Linux</title>
-  <meta name="description" content="Bach is a Wayland compositor with tiling, display settings and screen locking built in.">
-  <meta name="robots" content="noindex">
+  <title>Bach: tiling Wayland compositor and window manager for Linux</title>
+  <meta name="description" content="A tiling Wayland compositor for Linux with the keys of i3 and sway. Unplug a monitor and no window is lost. Lock screen, settings and themes are built in.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://bachwm.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bach">
+  <meta property="og:url" content="https://bachwm.github.io/">
+  <meta property="og:title" content="Bach: a tiling Wayland compositor for Linux">
+  <meta property="og:description" content="The keys of i3 and sway, three layouts, and no window lost when you unplug a monitor.">
+  <meta property="og:image" content="https://bachwm.github.io/img/share.jpg">
+  <meta property="og:image:alt" content="Four windows side by side on Bach’s desktop">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#080b11">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/img/icon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon.png">
   <link rel="preload" href="fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Bach",
+        "alternateName": ["Bach Wayland compositor", "bachwm"],
+        "url": "https://bachwm.github.io/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Bach",
+        "alternateName": "bachwm",
+        "description": "A tiling Wayland compositor and window manager for Linux, written in Rust.",
+        "url": "https://bachwm.github.io/",
+        "sameAs": "https://github.com/bachwm/bach",
+        "image": "https://bachwm.github.io/films/tiling.jpg",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "operatingSystem": "Linux",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <div class="page">
@@ -27,7 +65,7 @@
     <main>
       <div class="hero">
         <h1>Linux, <em>in harmony.</em></h1>
-        <p>Bach is a Wayland compositor with tiling, display settings and screen locking built in. Start working without spending the weekend on dotfiles.</p>
+        <p>Bach is a tiling Wayland compositor for Linux, with display settings and screen locking built in. Start working without spending the weekend on dotfiles.</p>
         <div class="buttons"><a class="main" href="#install">Install Bach</a><a class="box" href="https://github.com/bachwm/bach">View on GitHub ↗</a></div>
         <p class="note">Free software. A beta, for Arch, Ubuntu, Debian and Fedora.</p>
       </div>
@@ -47,37 +85,39 @@
         <h2>Tiling you already know. <em>Now it flows.</em></h2>
         <p class="lead">The keys of i3 and sway, and three layouts to switch between: dwindle, master and scrolling.</p>
         <p class="keys"><span><kbd>Super</kbd> <kbd>E</kbd> Dwindle</span> <span><kbd>Super</kbd> <kbd>S</kbd> Master</span> <span><kbd>Super</kbd> <kbd>W</kbd> Scrolling</span></p>
-        <video class="film" src="films/tiling.mp4" poster="films/tiling.jpg" aria-label="Windows open and arrange themselves, then change from dwindle to master to scrolling" muted loop playsinline preload="none"></video>
+        <p><a class="more" href="/switching-from-hyprland-sway-or-i3/">Coming from Hyprland, sway or i3? →</a></p>
+        <video class="film" loading="lazy" src="films/tiling.mp4" poster="films/tiling.jpg" aria-label="Windows open and arrange themselves, then change from dwindle to master to scrolling" muted loop playsinline preload="none"></video>
       </section>
       <section id="reliable" class="feature">
         <h2>Pull out the dock. <em>Nothing dies.</em></h2>
         <p class="lead">Bach is built for reliability first. Unplug a monitor and its windows move to the laptop. Plug it back in and they go home.</p>
-        <video class="film wide" src="films/reliable.mp4" poster="films/reliable.jpg" aria-label="A monitor is unplugged, its windows appear on the laptop, and they return when it is plugged in" muted loop playsinline preload="none"></video>
+        <p><a class="more" href="/windows-after-unplugging-a-monitor/">See what happens, second by second →</a></p>
+        <video class="film wide" loading="lazy" src="films/reliable.mp4" poster="films/reliable.jpg" aria-label="A monitor is unplugged, its windows appear on the laptop, and they return when it is plugged in" muted loop playsinline preload="none"></video>
       </section>
       <section id="lock" class="feature">
         <h2>Locked means <em>locked.</em></h2>
         <p class="lead">A lock screen and a login screen in one look. If the lock program crashes, the screen stays locked.</p>
-        <p><a class="more" href="https://github.com/bachwm/bach/blob/main/docs/rfc/0055-lock-screen-and-login-manager/rfc.md">Read the security design ↗</a></p>
-        <video class="film" src="films/lock.mp4" poster="films/lock.jpg" aria-label="The login screen, the desktop, and the lock screen opened with a password" muted loop playsinline preload="none"></video>
+        <p class="links"><a class="more" href="/lock-screen-crashed/">When a lock screen crashes →</a> <a class="more" href="https://github.com/bachwm/bach/blob/main/docs/rfc/0055-lock-screen-and-login-manager/rfc.md">Read the security design ↗</a></p>
+        <video class="film" loading="lazy" src="films/lock.mp4" poster="films/lock.jpg" aria-label="The login screen, the desktop, and the lock screen opened with a password" muted loop playsinline preload="none"></video>
       </section>
       <section id="batteries" class="feature">
         <h2>Batteries <em>included.</em></h2>
         <p class="lead">The tools you would otherwise pick, install and theme one by one.</p>
         <div class="pairs">
           <figure>
-            <video class="film" src="films/settings.mp4" poster="films/settings.jpg" aria-label="A monitor is dragged below another in the settings window" muted loop playsinline preload="none"></video>
+            <video class="film" loading="lazy" src="films/settings.mp4" poster="films/settings.jpg" aria-label="A monitor is dragged below another in the settings window" muted loop playsinline preload="none"></video>
             <figcaption><h3>Arrange your screens</h3><p>Drag them into place. If it goes wrong, it goes back by itself.</p></figcaption>
           </figure>
           <figure>
-            <video class="film" src="films/themes.mp4" poster="films/themes.jpg" aria-label="One click changes the colours of the whole desktop" muted loop playsinline preload="none"></video>
+            <video class="film" loading="lazy" src="films/themes.mp4" poster="films/themes.jpg" aria-label="One click changes the colours of the whole desktop" muted loop playsinline preload="none"></video>
             <figcaption><h3>Pick a theme</h3><p>Nine of them, dark and light. One click changes everything.</p></figcaption>
           </figure>
           <figure>
-            <video class="film" src="films/shoot.mp4" poster="films/shoot.jpg" aria-label="An area is captured and an arrow is drawn on it" muted loop playsinline preload="none"></video>
+            <video class="film" loading="lazy" src="films/shoot.mp4" poster="films/shoot.jpg" aria-label="An area is captured and an arrow is drawn on it" muted loop playsinline preload="none"></video>
             <figcaption><h3>Take a screenshot</h3><p>A window, an area or a screen. Then draw on it.</p></figcaption>
           </figure>
           <figure>
-            <video class="film" src="films/share.mp4" poster="films/share.jpg" aria-label="A window is picked with the mouse and appears in a video call" muted loop playsinline preload="none"></video>
+            <video class="film" loading="lazy" src="films/share.mp4" poster="films/share.jpg" aria-label="A window is picked with the mouse and appears in a video call" muted loop playsinline preload="none"></video>
             <figcaption><h3>Share your screen</h3><p>Point at the window that you want to share.</p></figcaption>
           </figure>
         </div>
@@ -85,12 +125,12 @@
       <section id="overview" class="feature">
         <h2>Everything open, <em>in one view.</em></h2>
         <p class="lead">Super and O shows all workspaces with live windows. Type to find one.</p>
-        <video class="film" src="films/overview.mp4" poster="films/overview.jpg" aria-label="The overview opens, a search finds a window, Enter goes there" muted loop playsinline preload="none"></video>
+        <video class="film" loading="lazy" src="films/overview.mp4" poster="films/overview.jpg" aria-label="The overview opens, a search finds a window, Enter goes there" muted loop playsinline preload="none"></video>
       </section>
       <section id="doctor" class="feature">
         <h2>It tells you <em>what is wrong.</em></h2>
         <p class="lead"><code>bachctl doctor</code> checks your whole setup and gives you the command that repairs it.</p>
-        <video class="film" src="films/doctor.mp4" poster="films/doctor.jpg" aria-label="The doctor finds a fault, the command it names is run, and the fault is gone" muted loop playsinline preload="none"></video>
+        <video class="film" loading="lazy" src="films/doctor.mp4" poster="films/doctor.jpg" aria-label="The doctor finds a fault, the command it names is run, and the fault is gone" muted loop playsinline preload="none"></video>
       </section>
       <section id="roadmap">
         <h2>What <em>comes next.</em></h2>

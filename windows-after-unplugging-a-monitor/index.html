@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unplug a monitor or dock and keep your windows · Bach</title>
+  <meta name="description" content="Pull out a dock, switch a KVM or turn a monitor off. Bach waits 6 seconds, moves the windows to your main screen, and brings them home when the monitor is back.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://bachwm.github.io/windows-after-unplugging-a-monitor/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bach">
+  <meta property="og:url" content="https://bachwm.github.io/windows-after-unplugging-a-monitor/">
+  <meta property="og:title" content="Unplug a monitor or dock and keep your windows">
+  <meta property="og:description" content="What the Wayland compositor Bach does with your windows, second by second.">
+  <meta property="og:image" content="https://bachwm.github.io/films/reliable.jpg">
+  <meta property="og:image:alt" content="A monitor and a laptop, both with Bach’s desktop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080b11">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/img/icon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon.png">
+  <link rel="preload" href="/fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body id="top">
+  <div class="page">
+    <header>
+      <a href="/"><img src="/img/bach.svg" alt="Bach" width="116"></a>
+      <nav>
+        <a href="/#tiling">Features</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/#install">Install</a>
+        <a class="box" href="https://github.com/bachwm/bach">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="read">
+      <h1>Unplug a monitor. <em>Keep your windows.</em></h1>
+      <p class="lead">Your windows are in a heap because you pulled out the dock, switched the KVM or turned a monitor off? On Bach, a tiling Wayland compositor for Linux, none of them is lost, and each one goes home when its monitor is back. There is nothing to set up.</p>
+      <video class="film wide" src="/films/reliable.mp4" poster="/films/reliable.jpg" aria-label="A monitor is unplugged, its windows appear on the laptop, and they return when it is plugged in" muted loop playsinline controls preload="none"></video>
+      <h2>What happens, second by second</h2>
+      <dl class="rows wide">
+        <div><dt>The first 6 seconds</dt><dd>Nothing moves. Monitors often go away for a moment: a KVM switches, a dock wakes up, a cable is loose. So Bach waits for yours.</dd></div>
+        <div><dt>After that</dt><dd>Its workspaces move to your main screen with all their windows. The one you were in stays in front of you.</dd></div>
+        <div><dt>The monitor is back</dt><dd>Its workspaces go home, also when you use another socket. Bach knows a monitor by its maker, model and serial number.</dd></div>
+        <div><dt>Another one is plugged in</dt><dd>It starts empty. The projector in the meeting room does not get the windows of your desk.</dd></div>
+      </dl>
+      <h2>Why 6 seconds</h2>
+      <p>Because a monitor stays away for longer than its cable. We pulled the plug of a 4K monitor for about 2 seconds, and Linux saw it again only after 3.7: it had to wake up and say who it is. A monitor behind a dock was away for 3.2 seconds after the dock was out for one. A desktop that moves your windows at once moves them for nothing.</p>
+      <h2>One arrangement for each desk</h2>
+      <p>Put your screens where you want them, in the settings window or with <code>bachctl</code>, and keep that. Then give it a name:</p>
+      <pre tabindex="0">bachctl profile save "Desk"</pre>
+      <p>Bach takes it by itself as soon as exactly these monitors are there. The laptop alone, your desk and the one at work can each have their own, and you need no other program such as kanshi for it.</p>
+      <h2>If you want it otherwise</h2>
+      <p>Two lines in <code>~/.config/bach/config.kdl</code>:</p>
+      <pre tabindex="0">version 1
+
+grace-period-ms 20000
+main-screen "DEL-U2720Q-7XYZ" "BOE-0A1B"</pre>
+      <p>The first one waits 20 seconds, for a slow KVM. The second one names the screens that take over the windows. The first of them that is there counts, and <code>bachctl status</code> says what yours are called.</p>
+      <h2>How we test it</h2>
+      <p>We run Bach in virtual computers with imaginary monitors. We pull them out, swap them, bring them back and send the computer to sleep while apps are open. The apps have to answer after every step, and their windows have to come back.</p>
+      <p><a class="more" href="https://github.com/bachwm/bach/blob/main/docs/ci/vm-test.md">Everything that test tries ↗</a></p>
+      <div class="buttons"><a class="main" href="/#install">Install Bach</a><a class="box" href="/">See all of it</a></div>
+      <p class="note">Updated <time datetime="2026-12-27">December 27, 2026</time></p>
+    </main>
+    <footer>
+      <img src="/img/bach.svg" alt="Bach" width="116">
+      <span>Free software under the GPL 3</span>
+      <nav>
+        <a href="/switching-from-hyprland-sway-or-i3/">Coming from Hyprland, sway or i3</a>
+        <a href="/lock-screen-crashed/">When a lock screen crashes</a>
+        <a href="https://github.com/bachwm/bach/issues">Report a fault</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

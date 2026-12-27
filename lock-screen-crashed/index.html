@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockscreen app died? Get back in on Hyprland, sway and niri · Bach</title>
+  <meta name="description" content="Your apps still run behind a crashed lock screen. The commands to get back in on Hyprland, sway and niri, why it stays locked, and what Bach does about it.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://bachwm.github.io/lock-screen-crashed/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bach">
+  <meta property="og:url" content="https://bachwm.github.io/lock-screen-crashed/">
+  <meta property="og:title" content="The lock screen crashed. Get back in.">
+  <meta property="og:description" content="The commands for Hyprland, sway and niri, and what Bach does about it.">
+  <meta property="og:image" content="https://bachwm.github.io/films/lock.jpg">
+  <meta property="og:image:alt" content="The login screen of Bach">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080b11">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/img/icon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon.png">
+  <link rel="preload" href="/fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body id="top">
+  <div class="page">
+    <header>
+      <a href="/"><img src="/img/bach.svg" alt="Bach" width="116"></a>
+      <nav>
+        <a href="/#tiling">Features</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/#install">Install</a>
+        <a class="box" href="https://github.com/bachwm/bach">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="read">
+      <h1>The lock screen crashed. <em>Get back in.</em></h1>
+      <p class="lead">Your apps still run behind it, so do not restart the computer. You need another console and one command.</p>
+      <ol class="steps">
+        <li>Press <kbd>Ctrl</kbd>&nbsp;<kbd>Alt</kbd>&nbsp;<kbd>F3</kbd> and log in with your name and password.</li>
+        <li>Run the command for what you saw on the screen.</li>
+        <li>Go back with <kbd>Ctrl</kbd>&nbsp;<kbd>Alt</kbd>&nbsp;<kbd>F1</kbd>, on some computers <kbd>F2</kbd>.</li>
+      </ol>
+      <dl class="rows wide">
+        <div>
+          <dt>“Lockscreen app died”</dt>
+          <dd>
+            <p>This is Hyprland. Since version 0.56 one command opens your session again:</p>
+            <pre>hyprctl --instance 0 eval 'hl.clear_crashed_lockscreen()'</pre>
+            <p>An older one, or one that still reads <code>hyprland.conf</code>, starts the lock screen anew, and there you type your password:</p>
+            <pre>hyprctl --instance 0 'keyword misc:allow_session_lock_restore 1'</pre>
+            <pre>hyprctl --instance 0 'dispatch exec hyprlock'</pre>
+            <p>When that does not help, run <code>killall -9 hyprlock</code> first, and then the command again.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>A red screen</dt>
+          <dd>
+            <p>This is sway or niri. Both let a new lock screen take the place of the dead one:</p>
+            <pre>WAYLAND_DISPLAY=wayland-1 swaylock</pre>
+            <p>Go back and type your password. If swaylock finds no display, <code>ls $XDG_RUNTIME_DIR</code> shows which number yours has.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>A padlock</dt>
+          <dd>
+            <p>This is Bach, and most of the time the lock screen is back before you have read this. Otherwise:</p>
+            <pre>bachctl lock take</pre>
+          </dd>
+        </div>
+      </dl>
+      <h2>Why it stays locked</h2>
+      <p>On purpose. The <a class="under" href="https://wayland.app/protocols/ext-session-lock-v1">Wayland rules for lock screens</a> want every desktop to stay locked when the lock screen dies. Otherwise a crash would open your computer to whoever walks by. What is missing is somebody who starts the lock screen again.</p>
+      <h2>What Bach does about it</h2>
+      <p>Bach is a tiling Wayland compositor for Linux with a lock screen of its own, and it looks after that one all the time.</p>
+      <video class="film" src="/films/lock.mp4" poster="/films/lock.jpg" aria-label="The login screen, the desktop, and the lock screen opened with a password" muted loop playsinline controls preload="none"></video>
+      <dl class="rows wide">
+        <div><dt>It locks first</dt><dd>Bach covers all screens itself and starts the lock screen after that. When that one never comes, nobody sees your windows.</dd></div>
+        <div><dt>It starts it again</dt><dd>A lock screen that crashes comes back by itself, up to five times. So does one that has not answered for 15 seconds.</dd></div>
+        <div><dt>It keeps your password apart</dt><dd>A small program of its own checks it, not the one that draws the screen. So a fault in the drawing opens nothing.</dd></div>
+        <div><dt>It says what to do</dt><dd>When nothing helps, the screen itself names the keys and the command.</dd></div>
+      </dl>
+      <h2>Keep hyprlock or swaylock</h2>
+      <p>Bach does the same for yours. Put this into <code>~/.config/bach/config.kdl</code>:</p>
+      <pre tabindex="0">version 1
+
+lock {
+    program "hyprlock"
+    contract "plain"
+    fallback yes
+}</pre>
+      <p>With the last line Bach’s own lock screen comes when yours keeps crashing. <code>bachctl lock check</code> tells you beforehand whether the next lock will work.</p>
+      <h2>How we test it</h2>
+      <p>Every night a program locks a session and throws things at it in random order: monitors that go, sleep, crashes, wrong passwords. After each one it looks whether a screen shows anything but the lock, and whether an app heard a key. To test the test, we broke the lock on purpose in 49 ways. It noticed 47 of them, and the other two change nothing that anyone could see.</p>
+      <p><a class="more" href="https://github.com/bachwm/bach/blob/main/docs/rfc/0055-lock-screen-and-login-manager/rfc.md">Read the security design ↗</a></p>
+      <div class="buttons"><a class="main" href="/#install">Install Bach</a><a class="box" href="/">See all of it</a></div>
+      <p class="note">The commands for Hyprland are the ones that its versions 0.55 and 0.57 show on that screen. Updated <time datetime="2026-12-27">December 27, 2026</time></p>
+    </main>
+    <footer>
+      <img src="/img/bach.svg" alt="Bach" width="116">
+      <span>Free software under the GPL 3</span>
+      <nav>
+        <a href="/switching-from-hyprland-sway-or-i3/">Coming from Hyprland, sway or i3</a>
+        <a href="/windows-after-unplugging-a-monitor/">When you unplug a monitor</a>
+        <a href="https://github.com/bachwm/bach/issues">Report a fault</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

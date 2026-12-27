@@ -1,0 +1,23 @@
+# Bach
+
+> Bach is a tiling Wayland compositor and window manager for Linux, written in Rust on top of Smithay. Unplugging a monitor or a dock never costs a window. Free software under the GPL 3, now a beta. Its package, repository and organization are called `bach` and `bachwm`.
+
+- Layouts: dwindle, master and scrolling. The keys are those of i3 and sway. Settings are KDL files in `~/.config/bach`.
+- Included: lock screen, login screen, settings window for monitors and themes, screenshots, screen sharing, logout menu, overview of all workspaces, and `bachctl doctor`, which finds faults in a setup.
+- Install on Arch Linux: add the repository `[bach]`, then `sudo pacman -Syu bach-desktop`. On Ubuntu 26.04, Debian 13 and Fedora 45 one script builds it from source.
+- Graphics: Intel is used every day, AMD is not tried on real screens yet, NVIDIA is not supported yet. Bach drives one graphics chip at a time.
+
+## Documentation
+
+- [Overview and installation on Arch Linux](https://raw.githubusercontent.com/bachwm/bach/main/README.md)
+- [Installation on Ubuntu, Debian and Fedora](https://raw.githubusercontent.com/bachwm/bach/main/docs/install.md)
+- [Every setting of the compositor: monitors, input, lock](https://raw.githubusercontent.com/bachwm/bach/main/share/bach/templates/config.kdl)
+- [Every setting of the window manager: keys, workspaces, rules, looks](https://raw.githubusercontent.com/bachwm/bach/main/share/bach/templates/wm.kdl)
+- [What other programs can rely on](https://raw.githubusercontent.com/bachwm/bach/main/docs/interfaces.md)
+- [What is new](https://raw.githubusercontent.com/bachwm/bach/main/CHANGELOG.md)
+
+## Guides
+
+- [Coming from Hyprland, sway or i3](https://bachwm.github.io/switching-from-hyprland-sway-or-i3/): keys, tools and settings side by side
+- [Unplug a monitor and keep your windows](https://bachwm.github.io/windows-after-unplugging-a-monitor/): what happens second by second
+- [The lock screen crashed](https://bachwm.github.io/lock-screen-crashed/): how to get back in on Hyprland, sway, niri and Bach

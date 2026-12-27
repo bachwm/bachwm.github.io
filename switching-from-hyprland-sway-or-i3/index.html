@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An alternative to Hyprland, sway and i3: switching to Bach</title>
+  <meta name="description" content="Bach is a tiling Wayland compositor with the keys of i3 and sway and the layouts dwindle, master and scrolling. Your keys, tools and settings, side by side.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://bachwm.github.io/switching-from-hyprland-sway-or-i3/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bach">
+  <meta property="og:url" content="https://bachwm.github.io/switching-from-hyprland-sway-or-i3/">
+  <meta property="og:title" content="Coming from Hyprland, sway or i3">
+  <meta property="og:description" content="Your keys, tools and settings, side by side with those of Bach.">
+  <meta property="og:image" content="https://bachwm.github.io/films/tiling.jpg">
+  <meta property="og:image:alt" content="Four windows side by side on Bach’s desktop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080b11">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/img/icon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon.png">
+  <link rel="preload" href="/fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body id="top">
+  <div class="page">
+    <header>
+      <a href="/"><img src="/img/bach.svg" alt="Bach" width="116"></a>
+      <nav>
+        <a href="/#tiling">Features</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/#install">Install</a>
+        <a class="box" href="https://github.com/bachwm/bach">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="read">
+      <h1>Coming from Hyprland, <em>sway or i3.</em></h1>
+      <p class="lead">Bach is an alternative to all three: a tiling Wayland compositor with the keys of i3 and sway and the layouts of Hyprland and niri. It installs beside the desktop you have, and you choose one of them when you log in.</p>
+      <video class="film" src="/films/tiling.mp4" poster="/films/tiling.jpg" aria-label="Windows open and arrange themselves, then change from dwindle to master to scrolling" muted loop playsinline controls preload="none"></video>
+      <p>What you gain: no window is lost <a class="under" href="/windows-after-unplugging-a-monitor/">when you unplug a monitor</a>, a <a class="under" href="/lock-screen-crashed/">lock screen that crashes</a> comes back by itself, and the tools you now set up one by one are there from the start.</p>
+      <h2>Your keys</h2>
+      <p>These are the ones that each of them starts with. In Bach you can change every key, and <kbd>Super</kbd>&nbsp;<kbd>F1</kbd> shows the most important ones.</p>
+      <div class="scroll" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">To</th><th scope="col">Bach</th><th scope="col">i3 and sway</th><th scope="col">Hyprland</th><th scope="col">niri</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">open a terminal</th><td>Super Return</td><td>Mod Return</td><td>Super Q</td><td>Super T</td></tr>
+            <tr><th scope="row">start a program</th><td>Super D</td><td>Mod D</td><td>Super R</td><td>Super D</td></tr>
+            <tr><th scope="row">close a window</th><td>Super Shift Q</td><td>Mod Shift Q</td><td>Super C</td><td>Super Q</td></tr>
+            <tr><th scope="row">go to another window</th><td>Super arrows</td><td>Mod arrows</td><td>Super arrows</td><td>Super arrows</td></tr>
+            <tr><th scope="row">move a window</th><td>Super Shift arrows</td><td>Mod Shift arrows</td><td>with the mouse</td><td>Super Ctrl arrows</td></tr>
+            <tr><th scope="row">go to workspace 3</th><td>Super 3</td><td>Mod 3</td><td>Super 3</td><td>Super 3</td></tr>
+            <tr><th scope="row">send a window there</th><td>Super Shift 3</td><td>Mod Shift 3</td><td>Super Shift 3</td><td>Super Ctrl 3</td></tr>
+            <tr><th scope="row">fill the screen</th><td>Super F</td><td>Mod F</td><td>not set</td><td>Super Shift F</td></tr>
+            <tr><th scope="row">let a window float</th><td>Super Shift Space</td><td>Mod Shift Space</td><td>Super V</td><td>Super V</td></tr>
+            <tr><th scope="row">put a window out of sight</th><td>Super Shift −</td><td>Mod Shift −</td><td>Super Shift S</td><td>not set</td></tr>
+            <tr><th scope="row">see all workspaces</th><td>Super O</td><td>not set</td><td>not set</td><td>Super O</td></tr>
+            <tr><th scope="row">lock</th><td>Ctrl Alt Shift L</td><td>not set</td><td>not set</td><td>Super Alt L</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><kbd>Super</kbd>&nbsp;<kbd>S</kbd> and <kbd>Super</kbd>&nbsp;<kbd>W</kbd>, which are stacks and tabs in i3, pick the layouts master and scrolling. <kbd>Super</kbd>&nbsp;<kbd>E</kbd> goes back to dwindle.</p>
+      <h2>Keep the keys in your fingers</h2>
+      <p>From i3 and sway you keep them anyway. For the others, <code>bach-wm own-settings</code> gives you a <code>~/.config/bach/wm.kdl</code>, and these lines go into its <code>keys</code> block. With <code>layout scrolling</code> above that block, windows stand in a row as in niri.</p>
+      <div class="pairs">
+        <div>
+          <h3>From Hyprland</h3>
+          <pre tabindex="0">bind "Mod+q" run "kitty"
+bind "Mod+c" close
+bind "Mod+v" float</pre>
+        </div>
+        <div>
+          <h3>From niri</h3>
+          <pre tabindex="0">bind "Mod+t" run "kitty"
+bind "Mod+q" close
+bind "Mod+r" next-width
+bind "Mod+Ctrl+Left" move left
+bind "Mod+Ctrl+Right" move right</pre>
+        </div>
+      </div>
+      <h2>Your tools</h2>
+      <p>What you picked and set up one by one is there already. You can still use yours.</p>
+      <dl class="rows wide">
+        <div><dt>swaylock, hyprlock</dt><dd>A lock screen and a login screen in the colours of your theme</dd></div>
+        <div><dt>swayidle, hypridle</dt><dd>Built in. Bach locks after 5 minutes and before sleep, and the screens go dark after 10.</dd></div>
+        <div><dt>kanshi</dt><dd>A profile for each desk, taken by itself. <a class="under" href="/windows-after-unplugging-a-monitor/">How that works</a></dd></div>
+        <div><dt>nwg-displays, wdisplays</dt><dd>A settings window in which you drag the screens into place</dd></div>
+        <div><dt>grim, slurp, satty</dt><dd>The Print key takes a window, an area or a screen, and you draw on it.</dd></div>
+        <div><dt>hyprpaper, swaybg</dt><dd>Nine themes with a wallpaper each, for the bar, the launcher and your apps</dd></div>
+        <div><dt>wlogout</dt><dd><kbd>Super</kbd>&nbsp;<kbd>Escape</kbd> locks, logs out, sleeps, restarts or shuts down.</dd></div>
+        <div><dt>Xwayland</dt><dd>Apps made for X11 run as well. Bach starts what they need with the first of them.</dd></div>
+        <div><dt>Waybar, fuzzel, mako, kitty</dt><dd>They come with Bach’s desktop, set up and in one look.</dd></div>
+      </dl>
+      <h2>Your settings</h2>
+      <p>Hyprland <a class="under" href="https://github.com/hyprwm/Hyprland/pull/15539">reads only Lua</a> since version 0.57, so a <code>hyprland.conf</code> has to be written anew in any case. These are the same five things for Bach, which reads its file as soon as you save it. <code>bach-wm check</code> names each mistake with its line.</p>
+      <div class="columns">
+        <div>
+          <h3>hyprland.conf</h3>
+          <pre tabindex="0">bind = SUPER, B, exec, firefox
+exec-once = mako
+workspace = 1, monitor:DP-1
+general {
+    gaps_in = 5
+}
+windowrule {
+    name = film
+    match:class = mpv
+    float = yes
+}</pre>
+        </div>
+        <div>
+          <h3>sway</h3>
+          <pre tabindex="0">bindsym $mod+b exec firefox
+exec mako
+workspace 1 output DP-1
+gaps inner 5
+for_window [app_id="mpv"] floating enable</pre>
+        </div>
+        <div>
+          <h3>Bach</h3>
+          <pre tabindex="0">keys {
+    bind "Mod+b" run "firefox"
+}
+autostart "mako"
+workspaces 1 monitor="DEL-U2720Q-7XYZ"
+gaps inner=5
+rule {
+    match app-id="mpv"
+    float yes
+}</pre>
+        </div>
+      </div>
+      <div class="buttons"><a class="main" href="/#install">Install Bach</a><a class="box" href="/">See all of it</a></div>
+      <p class="note">The keys are from the default settings of i3 4.25, sway 1.12, Hyprland 0.57 and niri 26.04. Updated <time datetime="2026-12-27">December 27, 2026</time></p>
+    </main>
+    <footer>
+      <img src="/img/bach.svg" alt="Bach" width="116">
+      <span>Free software under the GPL 3</span>
+      <nav>
+        <a href="/windows-after-unplugging-a-monitor/">When you unplug a monitor</a>
+        <a href="/lock-screen-crashed/">When a lock screen crashes</a>
+        <a href="https://github.com/bachwm/bach/issues">Report a fault</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
