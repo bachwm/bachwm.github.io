@@ -18,6 +18,6 @@
 
 ## Guides
 
-- [Coming from Hyprland, sway or i3](https://bachwm.github.io/switching-from-hyprland-sway-or-i3/): keys, tools and settings side by side
-- [Unplug a monitor and keep your windows](https://bachwm.github.io/windows-after-unplugging-a-monitor/): what happens second by second
-- [The lock screen crashed](https://bachwm.github.io/lock-screen-crashed/): how to get back in on Hyprland, sway, niri and Bach
+- [Coming from Hyprland, sway or i3](https://bachwm.org/switching-from-hyprland-sway-or-i3/): keys, tools and settings side by side
+- [Unplug a monitor and keep your windows](https://bachwm.org/windows-after-unplugging-a-monitor/): what happens second by second
+- [The lock screen crashed](https://bachwm.org/lock-screen-crashed/): how to get back in on Hyprland, sway, niri and Bach

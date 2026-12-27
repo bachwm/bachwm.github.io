@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      HOST: bachwm.github.io
+      HOST: bachwm.org
       KEY: fb7a2a9b743930d95a32dde8aa1644cd
     steps:
       - run: |
