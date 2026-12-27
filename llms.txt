@@ -9,8 +9,8 @@
 
 ## Documentation
 
-- [Overview and installation on Arch Linux](https://raw.githubusercontent.com/bachwm/bach/main/README.md)
-- [Installation on Ubuntu, Debian and Fedora](https://raw.githubusercontent.com/bachwm/bach/main/docs/install.md)
+- [Overview, and installation on Arch Linux, Ubuntu, Debian and Fedora](https://raw.githubusercontent.com/bachwm/bach/main/README.md)
+- [More about installing: other versions, and Bach as the login screen](https://raw.githubusercontent.com/bachwm/bach/main/docs/install.md)
 - [Every setting of the compositor: monitors, input, lock](https://raw.githubusercontent.com/bachwm/bach/main/share/bach/templates/config.kdl)
 - [Every setting of the window manager: keys, workspaces, rules, looks](https://raw.githubusercontent.com/bachwm/bach/main/share/bach/templates/wm.kdl)
 - [What other programs can rely on](https://raw.githubusercontent.com/bachwm/bach/main/docs/interfaces.md)
