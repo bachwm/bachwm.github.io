@@ -187,16 +187,14 @@
           </div>
           <div class="stack">
             <h3>Arch Linux</h3>
-            <p>The packages come with release 0.1.0, which is not out yet. Until then, <a class="under" href="https://github.com/bachwm/bach/blob/main/packaging/README.md#arch-linux">build them yourself</a>.</p>
             <ol>
               <li>
                 <h4>Trust the key that signs Bach</h4>
-                <p>Compare the fingerprint with the one on the <a class="under" href="https://github.com/bachwm/bach/releases">release page</a>.</p>
                 <pre tabindex="0">curl -LO \
   https://github.com/bachwm/bach/releases/latest/download/bach.asc
-gpg --show-keys --fingerprint bach.asc
 sudo pacman-key --add bach.asc
-sudo pacman-key --lsign-key FINGERPRINT</pre>
+sudo pacman-key --lsign-key \
+  AE73F53E6D1E06ADA449D123BE1980BFF48DED06</pre>
               </li>
               <li>
                 <h4>Add this to the end of /etc/pacman.conf</h4>
