@@ -44,6 +44,7 @@ nav a { padding: 12px 0; }
 .box { border: 1px solid var(--edge); border-radius: 10px; }
 nav .box { padding: 12px 17px; }
 footer nav { justify-content: flex-start; }
+footer p { flex: 1 0 100%; color: inherit; }
 footer { gap: 16px 32px; border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 14px; color: #c1cad7; }
 
 .hero { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; padding: clamp(40px, 5vw, 64px) 0 44px; }
@@ -83,7 +84,10 @@ figcaption h3 { font-size: 20px; font-weight: 400; }
 #part .columns { gap: 24px; }
 .side { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
 .stack, .stack ol { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
-.stack li { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stack li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; min-width: 0; }
+.stack li p, .stack li pre { grid-column: 1 / -1; }
+.copy { font: inherit; font-size: 14px; min-width: 78px; padding: 4px 12px; cursor: pointer; color: #dfe6f0; background: transparent; }
+.copy:hover { color: var(--green); }
 
 .rows > div { display: flex; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
 .rows dt { flex: 0 0 104px; color: var(--soft); }

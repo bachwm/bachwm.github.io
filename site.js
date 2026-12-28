@@ -45,3 +45,16 @@ const watch = new IntersectionObserver(entries => {
 }, { threshold: 0.2 });
 
 for (const film of films) watch.observe(film);
+
+for (const button of document.querySelectorAll('.copy')) {
+  button.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(button.parentElement.querySelector('pre').textContent);
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  });
+}
+
+for (const link of document.querySelectorAll('[href^="https://github.com/bachwm/bach"]')) {
+  link.dataset.goatcounterClick = link.pathname.replace('/bachwm/bach', 'github') + link.hash;
+  link.dataset.goatcounterTitle = link.textContent;
+}

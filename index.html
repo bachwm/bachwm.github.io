@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Four windows side by side on Bach’s desktop">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#080b11">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bachwm.goatcounter.com">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/img/icon.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
@@ -24,6 +24,7 @@
   <link rel="preload" href="fonts/open-sans-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script src="count.js" data-goatcounter="https://bachwm.goatcounter.com/count" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -190,6 +191,7 @@
             <ol>
               <li>
                 <h4>Trust the key that signs Bach</h4>
+                <button type="button" class="copy box" data-goatcounter-click="copy-key">Copy</button>
                 <pre tabindex="0">curl -LO \
   https://github.com/bachwm/bach/releases/latest/download/bach.asc
 sudo pacman-key --add bach.asc
@@ -198,12 +200,14 @@ sudo pacman-key --lsign-key \
               </li>
               <li>
                 <h4>Add this to the end of /etc/pacman.conf</h4>
+                <button type="button" class="copy box" data-goatcounter-click="copy-pacman-conf">Copy</button>
                 <pre tabindex="0">[bach]
 SigLevel = Required TrustedOnly
 Server = https://github.com/bachwm/bach/releases/latest/download</pre>
               </li>
               <li>
                 <h4>Install the whole desktop</h4>
+                <button type="button" class="copy box" data-goatcounter-click="copy-install">Copy</button>
                 <p>Log out and choose Bach. Super and F1 shows the keys.</p>
                 <pre tabindex="0">sudo pacman -Syu bach-desktop</pre>
               </li>
@@ -238,6 +242,7 @@ Server = https://github.com/bachwm/bach/releases/latest/download</pre>
         <a href="https://github.com/bachwm/bach/blob/main/SECURITY.md">Security</a>
         <a href="#top">Back to top ↑</a>
       </nav>
+      <p>This site counts visits and clicks on Copy and GitHub, without cookies. <a class="under" href="https://www.goatcounter.com/help/privacy">What is stored ↗</a></p>
     </footer>
   </div>
 </body>

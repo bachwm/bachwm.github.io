@@ -18,4 +18,10 @@ Then open http://localhost:8000. GitHub Pages puts every push to `main` online, 
 - **After each push** `.github/workflows/indexnow.yml` tells Bing and others which pages there are. The key it uses is meant to be public and is the name of the `.txt` file beside this one.
 - **The address** bachwm.org is set in this repository's settings under Pages. The old one, bachwm.github.io, leads there.
 
+## Counting visits
+
+`count.js` is the script of [GoatCounter](https://www.goatcounter.com), unchanged, under the ISC license. It sends each visit and each click on a Copy button or on a link to Bach's repository to https://bachwm.goatcounter.com. It lies here so that no script from another place runs on a page with install commands.
+
+To leave your own browser out, open https://bachwm.org/#toggle-goatcounter in it once.
+
 The font is Open Sans, under the SIL Open Font License (`fonts/LICENSE`).
