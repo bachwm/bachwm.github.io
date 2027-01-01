@@ -79,6 +79,7 @@ section { display: flex; flex-direction: column; gap: 52px; padding: clamp(60px,
 figcaption { margin-top: 16px; }
 figcaption h3 { font-size: 20px; font-weight: 400; }
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 48px 40px; }
+#roadmap .columns { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 #roadmap .columns > div { border-top: 1px solid var(--line); padding-top: 26px; }
 #roadmap ul { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
 #part .columns { gap: 24px; }
@@ -127,4 +128,5 @@ th, td { padding: 12px 20px 12px 0; border-top: 1px solid var(--line); font-weig
 thead th { border: 0; color: var(--soft); }
 tbody th { white-space: normal; min-width: 120px; }
 
+@media (min-width: 740px) and (max-width: 1110px) { #roadmap .columns { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
