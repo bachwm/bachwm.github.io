@@ -12,7 +12,7 @@ Then open http://localhost:8000. GitHub Pages puts every push to `main` online, 
 
 ## The install script
 
-`install` is what `curl -L https://bachwm.org/install | bash` runs on Arch Linux. This is its only copy, and a push to `main` gives it to everybody, so try a change on a clean Arch first. It names the fingerprint of the key that signs Bach's packages and has to change when that key does. `shellcheck -e SC1091 install` finds common mistakes.
+`install` is what `curl -L https://bachwm.org/install | bash` runs on Arch Linux. This is its only copy, and a push to `main` gives it to everybody, so try a change on a clean Arch first. It names the fingerprint of the key that signs Bach's packages and has to change when that key does. `shellcheck -S warning install` finds common mistakes.
 
 ## Being found
 
