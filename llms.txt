@@ -5,7 +5,7 @@
 - Layouts: dwindle, master and scrolling. The keys are those of i3 and sway. Settings are KDL files in `~/.config/bach`.
 - Included: lock screen, login screen, settings window for monitors and themes, screenshots, screen sharing, logout menu, overview of all workspaces, and `bachctl doctor`, which finds faults in a setup.
 - Install on Arch Linux: `curl -L https://bachwm.org/install | bash`. On Ubuntu 26.04, Debian 13 and Fedora 45 one script builds it from source.
-- Graphics: Intel is used every day, AMD is not tried on real screens yet, NVIDIA is not supported yet. Bach drives one graphics chip at a time.
+- Graphics: Intel is used every day, AMD is not tried on real screens yet, NVIDIA was tried on one card so far, an RTX 3090. Bach drives one graphics chip at a time.
 
 ## Documentation
 
