@@ -1,0 +1,62 @@
+#!/bin/bash
+
+set -euo pipefail
+
+from=https://github.com/bachwm/bach/releases/latest/download
+key=AE73F53E6D1E06ADA449D123BE1980BFF48DED06
+settings=/etc/pacman.conf
+guide=https://github.com/bachwm/bach#installation
+
+fails() {
+  echo "$1" >&2
+  exit 1
+}
+
+as_root() {
+  if [ "$EUID" -eq 0 ]; then "$@"; else sudo "$@"; fi
+}
+
+has_repository() {
+  grep -q '^[[:space:]]*\[bach\]' "$settings"
+}
+
+installs() {
+  local answer
+
+  command -v pacman >/dev/null || fails "This installs Bach on Arch Linux. For Ubuntu, Debian and Fedora see $guide"
+  [ "$EUID" -eq 0 ] || command -v sudo >/dev/null || fails 'sudo is missing. Run this as root.'
+
+  echo 'This installs Bach, a desktop for Wayland. It will:'
+  echo "  - let pacman trust the key that signs Bach's packages"
+  has_repository || echo "  - add the repository [bach] to $settings"
+  echo '  - update your whole system and install bach-desktop'
+  printf 'Proceed? [Y/n] '
+  read -r answer
+  case ${answer,,} in
+    '' | y | yes) ;;
+    *) fails 'Nothing was changed.' ;;
+  esac
+
+  folder=$(mktemp -d)
+  trap 'rm -rf "$folder"' EXIT
+  curl -fsSL -o "$folder/bach.asc" "$from/bach.asc" || fails 'The key could not be downloaded. Nothing was changed.'
+  as_root pacman-key --add "$folder/bach.asc"
+  as_root pacman-key --lsign-key "$key" || fails "The downloaded key is not Bach's, or pacman cannot trust it. Nothing was installed."
+
+  has_repository ||
+    printf '\n[bach]\nSigLevel = Required TrustedOnly\nServer = %s\n' "$from" | as_root tee -a "$settings" >/dev/null
+  as_root pacman -Syu bach-desktop || fails 'Bach was not installed. Once the reason above is gone, run this again.'
+
+  if [ -e /etc/systemd/system/display-manager.service ]; then
+    echo 'Log out and choose "Bach" at your login screen. Super+F1 shows the most important keys.'
+    return
+  fi
+  echo
+  echo "This computer has no login screen. Bach brings one."
+  as_root bachctl login setup gui ||
+    printf '%s\n' 'Bach is installed, but not its login screen. To try that again: sudo bachctl login setup gui' \
+      'Without it, log in at a text console and start Bach with: bach --tty'
+  echo 'In Bach, Super+F1 shows the most important keys.'
+}
+
+installs </dev/tty

@@ -10,6 +10,10 @@ python3 -m http.server
 
 Then open http://localhost:8000. GitHub Pages puts every push to `main` online, which can take up to ten minutes.
 
+## The install script
+
+`install` is what `curl -L https://bachwm.org/install | bash` runs on Arch Linux. This is its only copy, and a push to `main` gives it to everybody, so try a change on a clean Arch first. It names the fingerprint of the key that signs Bach's packages and has to change when that key does. `shellcheck install` finds common mistakes.
+
 ## Being found
 
 - **A new page** needs a title and a description of its own, its address in `canonical` and `og:url`, a line in `sitemap.xml` and a link from the home page.
