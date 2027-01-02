@@ -199,28 +199,17 @@
             <h3>Arch Linux</h3>
             <ol>
               <li>
-                <h4>Trust the key that signs Bach</h4>
-                <button type="button" class="copy box" data-goatcounter-click="copy-key">Copy</button>
-                <pre tabindex="0">curl -LO \
-  https://github.com/bachwm/bach/releases/latest/download/bach.asc
-sudo pacman-key --add bach.asc
-sudo pacman-key --lsign-key \
-  AE73F53E6D1E06ADA449D123BE1980BFF48DED06</pre>
-              </li>
-              <li>
-                <h4>Add this to the end of /etc/pacman.conf</h4>
-                <button type="button" class="copy box" data-goatcounter-click="copy-pacman-conf">Copy</button>
-                <pre tabindex="0">[bach]
-SigLevel = Required TrustedOnly
-Server = https://github.com/bachwm/bach/releases/latest/download</pre>
-              </li>
-              <li>
                 <h4>Install the whole desktop</h4>
                 <button type="button" class="copy box" data-goatcounter-click="copy-install">Copy</button>
-                <p>Log out and choose Bach. Super and F1 shows the keys.</p>
-                <pre tabindex="0">sudo pacman -Syu bach-desktop</pre>
+                <p>It says what it will change and asks first. Your system is updated along with it.</p>
+                <pre tabindex="0">curl -L https://bachwm.org/install | bash</pre>
+              </li>
+              <li>
+                <h4>Log out and choose Bach</h4>
+                <p>Without a login screen, the command offers you Bach's own, which you see after a restart. Super and F1 shows the keys.</p>
               </li>
             </ol>
+            <a class="card" href="https://github.com/bachwm/bach/blob/main/docs/install.md#arch-linux-by-hand"><strong>By hand ↗</strong>The same steps, one by one.</a>
           </div>
         </div>
       </section>

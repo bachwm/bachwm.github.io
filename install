@@ -1,0 +1,77 @@
+#!/bin/bash
+
+set -euo pipefail
+
+from=https://github.com/bachwm/bach/releases/latest/download
+key=AE73F53E6D1E06ADA449D123BE1980BFF48DED06
+settings=/etc/pacman.conf
+guide=https://github.com/bachwm/bach#installation
+
+fails() {
+  echo "$1" >&2
+  exit 1
+}
+
+as_root() {
+  if [ "$EUID" -eq 0 ]; then "$@"; else sudo "$@"; fi
+}
+
+fits() {
+  local ID=
+  [ ! -e /etc/os-release ] || . /etc/os-release
+  [ "$ID" = arch ] || [ "$ID" = endeavouros ]
+}
+
+is_bachs_key() {
+  [ "$(GNUPGHOME=$folder gpg --batch --show-keys --with-colons "$1" | awk -F: '$1 == "pub" { next_is = 1 } $1 == "fpr" && next_is { print $10; next_is = 0 }')" = "$key" ]
+}
+
+repository() {
+  printf '\n[bach]\nSigLevel = Required TrustedOnly\nServer = %s\n' "$from"
+}
+
+installs() {
+  local answer repositories has_it=
+
+  fits || fails "This installs Bach on Arch Linux. For Ubuntu, Debian and Fedora see $guide"
+  [ "$EUID" -eq 0 ] || command -v sudo >/dev/null || fails 'sudo is missing. Run this as root.'
+  repositories=$(pacman-conf --repo-list) || fails "pacman cannot read $settings. Nothing was changed."
+  ! grep -qx bach <<<"$repositories" || has_it=yes
+
+  echo 'This installs Bach, a desktop for Wayland. It will:'
+  echo "  - let pacman trust the key that signs Bach's packages"
+  [ -n "$has_it" ] || echo "  - add the repository [bach] to $settings"
+  echo '  - update your whole system and install bach-desktop'
+  printf 'Proceed? [Y/n] '
+  read -r answer
+  case ${answer,,} in
+    '' | y | yes) ;;
+    *) fails 'Nothing was changed.' ;;
+  esac
+
+  folder=$(mktemp -d)
+  trap 'rm -rf "$folder"' EXIT
+  curl -fsSL -o "$folder/bach.asc" "$from/bach.asc" || fails 'The key could not be downloaded. Nothing was changed.'
+  is_bachs_key "$folder/bach.asc" || fails "The downloaded key is not Bach's. Nothing was changed."
+  as_root pacman-key --add "$folder/bach.asc"
+  as_root pacman-key --lsign-key "$key"
+
+  : >"$folder/repository"
+  [ -n "$has_it" ] || repository >"$folder/repository"
+  cat "$settings" "$folder/repository" >"$folder/pacman.conf"
+  as_root sh -c 'pacman --config "$1/pacman.conf" -Syu bach-desktop && cat "$1/repository" >>"$2"' sh "$folder" "$settings" ||
+    fails 'Bach was not installed. Once the reason above is gone, run this again.'
+
+  if [ -e /etc/systemd/system/display-manager.service ]; then
+    echo 'Log out and choose "Bach" at your login screen. Super+F1 shows the most important keys.'
+    return
+  fi
+  echo
+  echo "This computer has no login screen. Bach brings one."
+  as_root bachctl login setup gui ||
+    printf '%s\n' 'Bach is installed, but its login screen was not set up. To try that again: sudo bachctl login setup gui' \
+      'Without a login screen, log in at a text console and start Bach with: bach --tty'
+  echo 'In Bach, Super+F1 shows the most important keys.'
+}
+
+installs </dev/tty
